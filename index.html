@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحقق من الوثائق الإلكترونية</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: #f0f5ff;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            background: linear-gradient(to bottom, #ffffff, #f8f9fa);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 100%;
+            min-height: 100vh;
+            border: 1px solid #ddd;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #e9ecef;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .header p {
+            font-size: 17px;
+            color: #5a6c7d;
+            line-height: 1.6;
+        }
+        
+        .document-info {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            flex-grow: 1;
+        }
+        
+        .info-row {
+            display: flex;
+            margin-bottom: 18px;
+            padding-bottom: 18px;
+            border-bottom: 1px dashed #dee2e6;
+        }
+        
+        .info-row:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .info-label {
+            width: 40%;
+            font-weight: 700;
+            color: #44566c;
+            font-size: 16px;
+        }
+        
+        .info-value {
+            width: 60%;
+            color: #2c3e50;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .btn {
+            padding: 14px 35px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .download-btn {
+            background: linear-gradient(to bottom, #2c3e50, #1a252f);
+            color: white;
+        }
+        
+        .download-btn:hover {
+            background: linear-gradient(to bottom, #1a252f, #0d1218);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .verify-btn {
+            background: linear-gradient(to bottom, #e9ecef, #dee2e6);
+            color: #495057;
+        }
+        
+        .verify-btn:hover {
+            background: linear-gradient(to bottom, #dee2e6, #ced4da);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #6c757d;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .info-row {
+                flex-direction: column;
+            }
+            
+            .info-label, .info-value {
+                width: 100%;
+            }
+            
+            .info-label {
+                margin-bottom: 5px;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="document-to-capture">
+        <div class="header">
+            <h1>خدمة تتيح التحقق من الوثائق التي تم تحديثها إلكترونيا</h1>
+            <p>عبر بوابة خدمات المشتركين. وللتحقق من شهادة الاشتراك الرجاء ادخال الرقم المرجعي الخاص بالوثيقة.</p>
+        </div>
+        
+        <div class="document-info">
+            <div class="info-row">
+                <div class="info-label">إسم الغرفة</div>
+                <div class="info-value">غرفة مكة المكرمة</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">إسم المنشأة</div>
+                <div class="info-value">شركة مراسيم مسارات العمل للمقاولات العامة</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">الرقم الموحد</div>
+                <div class="info-value">(700) 7054523761</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">رقم الطلب</div>
+                <div class="info-value">11531814</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">نوع الطلب</div>
+                <div class="info-value">طلب مفتوح</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">إسم مقدم الطلب</div>
+                <div class="info-value">عبدالحمن سعود الحربي</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">تاريخ ووقت إنشاء الطلب</div>
+                <div class="info-value">09/22/2025 - 11:38م</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">مبلغ الطلب</div>
+                <div class="info-value">35 ريال</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">تاريخ صلاحية الطلب</div>
+                <div class="info-value">09/22/2026 - 08:22م</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">رقم السجل العقاري</div>
+                <div class="info-value">7054523761</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">حالة الطلب</div>
+                <div class="info-value">تم قبول الطلب وساري</div>
+            </div>
+        </div>
+        
+        <div class="buttons">
+            <button class="btn download-btn" onclick="downloadAsImage()">تحميل</button>
+            <button class="btn verify-btn">التحقق مرة أخرى</button>
+        </div>
+        
+        <div class="footer">
+            © 2025 بوابة خدمات المشتركين - جميع الحقوق محفوظة
+        </div>
+    </div>
+
+    <script>
+        function downloadAsImage() {
+            html2canvas(document.getElementById('document-to-capture'), {
+                scale: 2,
+                useCORS: true,
+                logging: false
+            }).then(function(canvas) {
+                // تحويل canvas إلى صورة
+                var imageData = canvas.toDataURL('image/png');
+                
+                // إنشاء رابط للتحميل
+                var link = document.createElement('a');
+                link.href = imageData;
+                link.download = 'وثيقة_التحقق.png';
+                
+                // محاكاة النقر على الرابط لبدء التحميل
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            });
+        }
+    </script>
+</body>
+</html>
